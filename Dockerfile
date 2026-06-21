@@ -24,6 +24,10 @@ RUN npm install --omit=dev --no-audit --no-fund \
 # Chromium + its system libraries for screenshot capture (Playwright).
 RUN npx playwright install --with-deps chromium
 
+# bun — many target repos use it as their runtime / package manager for the dev
+# server the screenshot step boots.
+RUN npm install -g bun
+
 COPY tsconfig.json ./
 COPY src ./src
 

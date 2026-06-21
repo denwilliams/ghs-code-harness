@@ -107,17 +107,10 @@ function captureScreenshots(ctx: AgentContext): ToolDefinition {
     name: "capture_screenshots",
     label: "Capture UI Screenshots",
     description:
-      "Run the app (per the repo's .agent/preview.json) and post full-page screenshots of the given routes to the PR/issue. Use for UI/visual changes. Best-effort: returns a reason if no recipe or the app can't start.",
-    parameters: Type.Object({
-      routes: Type.Optional(
-        Type.Array(Type.Object({ path: Type.String(), name: Type.String() }), {
-          description: "Routes to capture; defaults to those in .agent/preview.json",
-        }),
-      ),
-    }),
-    execute: async (_id, p) => {
-      const routes = (p as { routes?: { path: string; name: string }[] }).routes;
-      const r = await captureUi(ctx, routes);
+      "Runs the repo's own screenshot script (per the .agent/ contract — .agent/screenshots.json or a `screenshot` npm script) and posts the resulting images to the PR/issue. Use for UI changes. Best-effort: returns a reason if the repo has no screenshot setup or the script fails. Takes no arguments — the screens are defined by the repo script.",
+    parameters: Type.Object({}),
+    execute: async () => {
+      const r = await captureUi(ctx);
       return text(r.message);
     },
   });

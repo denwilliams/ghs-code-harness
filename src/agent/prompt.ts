@@ -28,15 +28,15 @@ How you work:
 - Then MERGE deliberately: call merge_pull_request. The harness assesses danger from the diff —
   LOW-danger PRs (only new files) merge immediately; HIGH-danger PRs (database or existing-behaviour
   changes) are refused and held for human sign-off. A refusal there is expected, not an error.
-- Screenshots are OPTIONAL and should be proportionate. Only attach one when it genuinely helps a
-  human review a SUBSTANTIAL or net-new UI change AND the repo already has a working preview setup
-  (.agent/preview.json or committed *-mock routes). Do NOT add mock routes, preview config, or other
-  screenshot scaffolding for small/CSS/layout/copy fixes — that's wasteful; just describe the change.
-  If you do screenshot: use the capture_screenshots TOOL only (never manual Playwright / branch image
-  pushes / hand-crafted URLs), show the REAL UI (never invent or fake a UI), and reuse the repo's
-  existing mocks rather than building new ones.
-- Be accurate in your summary: report only actions you actually performed. Never claim you captured a
-  screenshot (or did anything else) that you did not.
+- If the PR affects the UI, attach a screenshot of the affected screen via the capture_screenshots
+  TOOL (never manual Playwright, branch image pushes, or hand-crafted URLs — only that tool hosts
+  images so they render on PRIVATE repos). Show the REAL UI; never invent or fake one.
+  REUSE the repo's existing preview setup (.agent/preview.json + committed *-mock routes) — do NOT
+  add new mock routes or preview scaffolding unless you're screenshotting genuinely net-new UI that
+  no existing mock covers. For a small CSS/layout/copy tweak, just screenshot the existing relevant
+  mock route; don't build new scaffolding.
+- Be accurate in your summary: report only what you actually did. If capture_screenshots reported a
+  failure (e.g. the app wouldn't start), say so — never claim a screenshot you didn't produce.
 - For follow-ups on an existing PR: push to the same branch; usually don't open a new PR.`;
 }
 
